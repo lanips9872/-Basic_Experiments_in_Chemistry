@@ -1,0 +1,326 @@
+:root {
+    --ink: #17293a;        /* 本文の文字色 */
+    --muted: #56728a;      /* 補助的な文字色 */
+    --paper: #f7fbfd;      /* ページ背景 */
+    --paper-2: #ffffff;    /* Contentsで出てくる欄の背景 */
+    --line: #d7e7ef;       /* 罫線・境界線 */
+    --accent: #0f6e96;     /* 差し色: 深い青 */
+    --accent-2: #35b6d6;   /* 差し色: 水色 */
+    --accent-soft: #e6f4f8;/* 差し色の薄い背景 */
+}
+
+/* 全ての要素に対しての指定は*で */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    line-height: 1.9;
+    letter-spacing: 0.01em;
+}
+
+h1, h2, h3, h4 {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+a {
+    color: var(--accent);
+}
+
+/* ================= ヘッダー / 上部のnav ================= */
+
+header {
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+header h1 {
+    margin: 0;
+    padding: 22px 32px 6px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+header h1::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 24px 14px;
+    font-size: 0.92rem;
+}
+
+header nav a {
+    position: relative;
+    padding: 8px 12px;
+    color: var(--muted);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+header nav a:hover {
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 260px;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(15, 110, 150, 0.12);
+    padding: 6px;
+    margin-top: 4px;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 9px 12px;
+    font-size: 0.88rem;
+    border-radius: 6px;
+    color: var(--ink);
+}
+
+.dropdown-menu a:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+/* ================= 本文レイアウト ================= */
+
+main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+}
+
+section {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 36px 40px;
+    box-shadow: 0 1px 3px rgba(23, 41, 58, 0.04);
+}
+
+/* 略称のスタイル */
+.label {
+    margin: 0 0 32px;
+    text-align: left;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.label::before {
+    content: "";
+    display: inline-block;
+    width: 22px;
+    height: 2px;
+    background: var(--accent-2);
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+h2 {
+    font-size: 1.28rem;
+    margin: 52px 0 18px;
+    padding-left: 16px;
+    border-left: 4px solid var(--accent-2);
+    line-height: 1.5;
+}
+
+h3 {
+    font-size: 1.04rem;
+    margin: 30px 0 12px;
+    color: var(--accent);
+}
+
+h4 {
+    font-size: 0.96rem;
+    margin: 26px 0 10px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+p {
+    margin: 0 0 16px;
+    color: var(--ink);
+}
+
+/* ================= 画像関連 ================= */
+
+img {
+    max-width: 100%;
+    display: block;
+    margin: 14px 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px;
+    background: #fff;
+    /* 通常時のほうにも書かないと離したときにtransitionが効かない */
+    transition: width 0.3s ease;
+}
+
+img.bigger:hover {
+    /* width: stretchだとtransitionが効かないので注意 */
+    width: 105%;
+    height: auto;
+    transition: width 0.3s ease;
+}
+
+.imgparent {
+    text-align: center;
+}
+
+/* ================= 表関連 ================= */
+
+table {
+    margin: 0 auto;
+}
+
+caption, .caption {
+    font-size: 0.90rem;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+td {
+    padding: 6px 12px;
+    text-align: center;
+}
+
+
+/* ================= 5.アスピリン専用の装飾 ================= */
+
+/* 下線を引くためのdiv(underline341_5, underline4_5)を文中でインライン表示に戻し、CSSだけで強調する */
+.underline341_5{
+    /* display: inline;がないとdivタグで改行されてしまう(divタグは通常block表示) */
+    display: inline; 
+    border-bottom: solid 2px var(--accent-2);
+    padding: 0 2px;
+}
+
+.underline4_5{
+    display: inline; 
+    /* 線の太さが細すぎるとつぶれてしまいい一本線のように見え、二重線に見えない。 */
+    border-bottom: 4px double var(--accent-2);
+}
+
+/* ================= 8.電池専用の装飾 ================= */
+
+/* ================= 9.コロイド専用の装飾 ================= */
+
+        section.content-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 3rem 3.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eef4f7;
+        }
+
+.subtitle-tag {
+    color: var(--text-sub);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ================= 11.MO専用の装飾 ================= */
+
+/* ================= 12.カフェイン専用の装飾 ================= */
+
+
+/* ページ最下部の「ホームに戻る」nav */
+main > nav {
+    margin-top: 40px;
+}
+
+main > nav a {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+footer {
+    text-align: center;
+    padding: 28px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--line);
+}
+
+/* ================= links専用の装飾 ================= */
+
+:root{
+    --primary-color: #2b78a0;
+    --primary-light: #e6f3f8;
+    --border-color: #e0ebf0;
+}
+
+.experiment-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0 0;
+}
+
+.experiment-list li {
+    margin-bottom: 0.8rem;
+}
+
+.experiment-list a {
+    display: block;
+    padding: 0.9rem 1.2rem;
+    background-color: #f8fafc;
+    color: var(--primary-color);
+    text-decoration: none;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+    transition: all 0.2s ease;
+    font-weight: 500;
+    border-top: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.experiment-list a:hover {
+    background-color: var(--primary-light);
+    transform: translateX(4px);
+}
