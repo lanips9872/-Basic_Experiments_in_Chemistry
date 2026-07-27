@@ -250,13 +250,13 @@ td {
 
 /* ================= 9.コロイド専用の装飾 ================= */
 
-        section.content-card {
-            background-color: var(--card-bg);
-            border-radius: 16px;
-            padding: 3rem 3.5rem;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-            border: 1px solid #eef4f7;
-        }
+section content-card {
+    background-color: var(--paper-2);
+    border-radius: 16px;
+    padding: 3rem 3.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    border: 1px solid #eef4f7;
+}
 
 .subtitle-tag {
     color: var(--text-sub);
