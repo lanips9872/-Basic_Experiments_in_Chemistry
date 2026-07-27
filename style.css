@@ -94,19 +94,6 @@ header nav a:hover {
     background: var(--accent-soft);
 }
 
-/* レスポンシブデザイン=スマホ・PC対応　以下はスマホ用の調整 */
-@media (max-width: 640px) {
-    header {
-        display: block;  /* display: flexの解除 */
-    }
-
-    header nav {
-        justify-content: flex-start; /* 左寄せ */
-        padding: 8px 16px 12px;      /* 右padding削除 */
-        flex-wrap: wrap;
-    }
-}
-
 .dropdown {
     position: relative;
 }
@@ -341,4 +328,19 @@ footer {
 .experiment-list a:hover {
     background-color: var(--primary-light);
     transform: translateX(4px);
+}
+
+
+/* レスポンシブデザイン=スマホ・PC対応　以下はスマホ用の調整 */
+/* 後ろに置かないとだめらしい */
+@media (max-width: 640px) {
+    header {
+        display: block;  /* display: flexの解除 */
+    }
+
+    header nav {
+        justify-content: flex-start; /* 左寄せ */
+        padding: 8px 16px 12px;      /* 右padding削除 */
+        flex-wrap: wrap;
+    }
 }
