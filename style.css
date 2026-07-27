@@ -40,7 +40,10 @@ a {
 
 /* ================= ヘッダー / 上部のnav ================= */
 
+/* display: flex; と ustify-content: space-between; を追加 */
 header {
+    display: flex;
+    justify-content: space-between;
     background: var(--paper-2);
     border-bottom: 1px solid var(--line);
     position: sticky;
@@ -68,11 +71,12 @@ header h1::before {
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
 }
 
+/* paddingを調整 */
 header nav {
     display: flex;
     align-items: center;
     gap: 4px;
-    padding: 0 24px 14px;
+    padding: 20px 96px 5px 24px;
     font-size: 0.92rem;
 }
 
