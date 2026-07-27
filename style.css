@@ -333,7 +333,7 @@ footer {
 
 /* レスポンシブデザイン=スマホ・PC対応　以下はスマホ用の調整 */
 /* 後ろに置かないとだめらしい */
-@media (max-width: 640px) {
+@media (max-width: 688px) {
     header {
         display: block;  /* display: flexの解除 */
     }
