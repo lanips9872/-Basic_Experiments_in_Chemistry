@@ -94,6 +94,19 @@ header nav a:hover {
     background: var(--accent-soft);
 }
 
+/* レスポンシブデザイン=スマホ・PC対応　以下はスマホ用の調整 */
+@media (max-width: 640px) {
+    header {
+        display: block;  /* display: flexの解除 */
+    }
+
+    header nav {
+        justify-content: flex-start; /* 左寄せ */
+        padding: 8px 16px 12px;      /* 右padding削除 */
+        flex-wrap: wrap;
+    }
+}
+
 .dropdown {
     position: relative;
 }
@@ -128,6 +141,7 @@ header nav a:hover {
     background: var(--accent-soft);
     color: var(--accent);
 }
+
 
 /* ================= 本文レイアウト ================= */
 
